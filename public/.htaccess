@@ -1,0 +1,13 @@
+Options -Multiviews
+RewriteEngine On
+
+# Jika aksesnya memang lewat http://localhost/my_blog/public
+RewriteBase /my_blog/public/
+
+# Jangan rewrite file/folder yang memang ada (assets, uploads, dll)
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# Semua request lainnya arahkan ke index.php
+RewriteRule ^ index.php [L]
